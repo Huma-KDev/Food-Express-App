@@ -8,8 +8,9 @@ export async function generateStaticParams() {
   return products.map((p) => ({ id: String(p.id) }));
 }
 
-export default function CartPage({ params }: { params: { id: string } }) {
-  const product = products.find((p) => p.id === Number(params.id));
+export default async function CartPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const product = products.find((p) => p.id === Number(id));
   if (!product) notFound();
 
   return (
